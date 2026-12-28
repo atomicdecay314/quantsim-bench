@@ -44,9 +44,9 @@ WRONG = {
     "Merton weights use lam, as in the JavaScript version": [
         ("analytic.cpp", "j.lam * std::exp(log_jump) * m.T", "j.lam * m.T")],
     "Merton series stops at the first small weight": [
-        ("analytic.cpp", "n > mean && weight < 1e-18", "weight < 1e-12")],
-    "Merton series capped at 50 terms": [
-        ("analytic.cpp", "if (n > mean && weight < 1e-18)", "if (n >= 50)")],
+        ("analytic.cpp", "        Market term = m;", "        if (weight < 1e-12) return total;\n        Market term = m;")],
+    "Merton series stops when the weights fade, too early for puts": [
+        ("analytic.cpp", "        Market term = m;", "        if (n > mean && weight < 1e-18) return total;\n        Market term = m;")],
     "normal CDF from the 5-digit textbook approximation": [
         ("analytic.cpp", "return 0.5 * std::erfc(-x / M_SQRT2);",
          "double t = 1 / (1 + 0.2316419 * std::fabs(x)); double p = norm_pdf(x) * t * (0.319381530 + t * (-0.356563782"

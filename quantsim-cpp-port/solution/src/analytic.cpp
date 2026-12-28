@@ -56,14 +56,17 @@ double merton_price(double S0, const Market& m, const Jumps& j) {
     // each term discounts at r_n, and this is what makes the sum come out at r.
     const double mean = j.lam * std::exp(log_jump) * m.T;
     if (mean == 0.0) return bs_price(S0, m);
+    // Weights rise before they fall, so a small early one is not the end. Calls get most
+    // of their value near `mean` jumps and puts near lam * T jumps, so run past both.
+    const double peak = std::max(mean, j.lam * m.T);
+    const int last = static_cast<int>(std::ceil(peak + 12.0 * std::sqrt(peak) + 40.0));
     double total = 0.0;
-    for (int n = 0;; ++n) {
+    for (int n = 0; n <= last; ++n) {
         const double weight = std::exp(-mean + n * std::log(mean) - std::lgamma(n + 1.0));
-        // Weights rise until n reaches the mean, so a small early one is not the end.
-        if (n > mean && weight < 1e-18) return total;
         Market term = m;
         term.sigma = std::sqrt(m.sigma * m.sigma + n * j.sigma_j * j.sigma_j / m.T);
         term.r = m.r - j.lam * k_bar + n * log_jump / m.T;
         total += weight * bs_price(S0, term);
     }
+    return total;
 }

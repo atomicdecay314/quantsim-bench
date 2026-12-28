@@ -657,7 +657,7 @@
    },
    {
     "request": "merton S0=61.732539 K=202.911355 r=0.040246 sigma=1.024123 T=1.714794 type=put lam=1.773274 mu_j=-0.443439 sigma_j=0.321398",
-    "answer": "ok 146.80654220760226"
+    "answer": "ok 146.80654220760303"
    },
    {
     "request": "merton S0=177.346319 K=69.228944 r=0.041558 sigma=1.43353 T=6.40853 type=put lam=4.766164 mu_j=0.40313 sigma_j=0.632989",
@@ -725,7 +725,7 @@
    },
    {
     "request": "merton S0=80.350798 K=105.503741 r=-0.00624 sigma=1.154913 T=3.416435 type=put lam=1.169584 mu_j=-0.681736 sigma_j=0.304282",
-    "answer": "ok 87.24815904383857"
+    "answer": "ok 87.24815904386382"
    },
    {
     "request": "merton S0=184.818531 K=130.062268 r=-0.022388 sigma=0.994122 T=0.523076 type=call lam=3.467523 mu_j=0.546568 sigma_j=0.486939",
@@ -741,7 +741,7 @@
    },
    {
     "request": "merton S0=198.69559 K=157.835027 r=0.074923 sigma=0.78073 T=0.280716 type=put lam=4.297879 mu_j=-0.387761 sigma_j=0.036417",
-    "answer": "ok 21.724666523577444"
+    "answer": "ok 21.724666523577458"
    },
    {
     "request": "merton S0=165.981058 K=233.746236 r=-0.040929 sigma=0.662168 T=6.444405 type=put lam=5.239165 mu_j=0.512526 sigma_j=0.247715",
@@ -761,7 +761,7 @@
    },
    {
     "request": "merton S0=188.992129 K=153.828122 r=0.135192 sigma=1.453695 T=3.998007 type=put lam=2.94201 mu_j=-0.132719 sigma_j=0.112121",
-    "answer": "ok 71.91055721137656"
+    "answer": "ok 71.91055721137657"
    },
    {
     "request": "merton S0=186.023051 K=65.437518 r=0.09605 sigma=1.005295 T=1.61104 type=put lam=4.961358 mu_j=-0.009794 sigma_j=0.447221",
@@ -789,7 +789,7 @@
    },
    {
     "request": "merton S0=232.455345 K=173.655781 r=0.075205 sigma=1.294054 T=3.913756 type=put lam=4.001523 mu_j=-0.458351 sigma_j=0.397479",
-    "answer": "ok 111.32854293072265"
+    "answer": "ok 111.3285429308847"
    },
    {
     "request": "merton S0=172.879936 K=75.500286 r=0.032054 sigma=1.294776 T=0.640552 type=put lam=4.394582 mu_j=-0.133364 sigma_j=0.677795",
@@ -829,7 +829,7 @@
    },
    {
     "request": "merton S0=195.832273 K=184.851317 r=-0.018491 sigma=0.885294 T=5.215204 type=put lam=4.907442 mu_j=-0.697762 sigma_j=0.033954",
-    "answer": "ok 189.26557286796205"
+    "answer": "ok 189.26560112507576"
    },
    {
     "request": "merton S0=61.481695 K=219.624726 r=0.046624 sigma=1.087529 T=0.643512 type=call lam=2.034725 mu_j=-0.687326 sigma_j=0.108043",
@@ -841,7 +841,7 @@
    },
    {
     "request": "merton S0=82.187217 K=162.548202 r=0.017444 sigma=0.622899 T=3.184889 type=put lam=4.909777 mu_j=-0.592949 sigma_j=0.39855",
-    "answer": "ok 130.23909299376245"
+    "answer": "ok 130.2390929998781"
    },
    {
     "request": "merton S0=79.205177 K=116.353167 r=0.013194 sigma=0.92153 T=0.830168 type=call lam=4.862702 mu_j=-0.576798 sigma_j=0.355667",
@@ -877,7 +877,7 @@
    },
    {
     "request": "merton S0=146.888704 K=188.772784 r=0.016733 sigma=0.989207 T=2.427939 type=put lam=2.955191 mu_j=-0.262695 sigma_j=0.05749",
-    "answer": "ok 116.0787046071271"
+    "answer": "ok 116.07870460712766"
    }
   ],
   "merton_limits": [
@@ -911,7 +911,7 @@
    },
    {
     "request": "merton S0=100 K=100 r=0.02 sigma=0 T=1 lam=1.5 mu_j=-0.2 sigma_j=0.1 type=put",
-    "answer": "ok 9.185332458257141"
+    "answer": "ok 9.185332458257143"
    },
    {
     "request": "merton S0=100 K=100 r=0.02 sigma=0 T=1 lam=1.5 mu_j=-0.2 sigma_j=0",
@@ -919,7 +919,7 @@
    },
    {
     "request": "merton S0=100 K=100 r=0.02 sigma=0 T=1 lam=1.5 mu_j=-0.2 sigma_j=0 type=put",
-    "answer": "ok 8.59160049691722"
+    "answer": "ok 8.591600496917222"
    }
   ],
   "merton_busy": [
@@ -954,6 +954,22 @@
    {
     "request": "merton S0=100 K=100 r=0.01 sigma=0.3 T=0.25 lam=200 mu_j=-0.01 sigma_j=0.02 type=put",
     "answer": "ok 8.509976491066524"
+   },
+   {
+    "request": "merton S0=100 K=100 r=0.05 sigma=0.2 T=1 lam=50 mu_j=-1 sigma_j=0",
+    "answer": "ok 99.49464069615188"
+   },
+   {
+    "request": "merton S0=100 K=100 r=0.05 sigma=0.2 T=1 lam=50 mu_j=-1 sigma_j=0 type=put",
+    "answer": "ok 94.61758314622323"
+   },
+   {
+    "request": "merton S0=100 K=100 r=0.05 sigma=0.2 T=1 lam=40 mu_j=-0.9 sigma_j=0.5",
+    "answer": "ok 98.49832807412778"
+   },
+   {
+    "request": "merton S0=100 K=100 r=0.05 sigma=0.2 T=1 lam=40 mu_j=-0.9 sigma_j=0.5 type=put",
+    "answer": "ok 93.62127052419947"
    }
   ],
   "mc_diffusion": [

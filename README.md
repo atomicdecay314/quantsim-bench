@@ -19,7 +19,7 @@ No AI agent has been scored on it yet.
 
 - **The source is the specification.** The instructions do not list the edge cases. Zero volatility, expiry today, an option with less than a day left and the order in which bad fields are reported are all decided by the Python code.
 - **Draw order.** Monte Carlo answers must match, so the port has to use random numbers in the same order. The generator keeps the second Box-Muller value for later, even across Poisson draws.
-- **The jump series.** It has two traps, both from real bugs in QuantSim Pro. The JavaScript version weighted jumps by `lam` where the formula needs `lam * (1 + k)`, which broke put-call parity by about a dollar. The original Python version stopped at the first tiny weight, so with 30 expected jumps it priced the option at zero.
+- **The jump series.** It has three traps, two of them from real bugs in QuantSim Pro. The JavaScript version weighted jumps by `lam` where the formula needs `lam * (1 + k)`, which broke put-call parity by about a dollar. The original Python version stopped at the first tiny weight, so with 30 expected jumps it priced the option at zero. The third is that a put with large downward jumps still gains value after the weights have died away.
 - **The speed limit needs an idea.** Translating the ladder line by line means 120 billion path evaluations. The final price is `spot * growth`, and growth does not depend on the spot, so the growths can be sorted once and each price read from running totals with a binary search.
 
 ## How grading stays fair

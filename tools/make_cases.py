@@ -69,6 +69,9 @@ def groups():
         + both(f"merton S0=100 {BASE} lam=50 mu_j=0.03 sigma_j=0.04")
         + both("merton S0=100 K=120 r=0.03 sigma=0.1 T=10 lam=5 mu_j=0.4 sigma_j=0.3")
         + both("merton S0=100 K=100 r=0.01 sigma=0.3 T=0.25 lam=200 mu_j=-0.01 sigma_j=0.02")
+        # Large downward jumps: for a put, terms still matter after the weights have died away.
+        + both(f"merton S0=100 {BASE} lam=50 mu_j=-1 sigma_j=0")
+        + both(f"merton S0=100 {BASE} lam=40 mu_j=-0.9 sigma_j=0.5")
     )
 
     g["mc_diffusion"] = [

@@ -72,13 +72,13 @@ def merton_price(S0, K, r, sigma, T, lam, mu_j, sigma_j, call):
     mean = lam * math.exp(log_jump) * T
     if mean == 0.0:
         return bs_price(S0, K, r, sigma, T, call)
+    # Calls get most of their value near `mean` jumps and puts near lam * T jumps.
+    peak = max(mean, lam * T)
+    last = math.ceil(peak + 12.0 * math.sqrt(peak) + 40.0)
     total = 0.0
-    n = 0
-    while True:
+    for n in range(last + 1):
         weight = math.exp(-mean + n * math.log(mean) - math.lgamma(n + 1.0))
-        if n > mean and weight < 1e-18:
-            return total
         sigma_n = math.sqrt(sigma * sigma + n * sigma_j * sigma_j / T)
         r_n = r - lam * k_bar + n * log_jump / T
         total += weight * bs_price(S0, K, r_n, sigma_n, T, call)
-        n += 1
+    return total

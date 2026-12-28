@@ -59,6 +59,14 @@ for _ in range(12):
 report("Merton price against integration", worst, 1e-6)
 
 worst = 0.0
+for _ in range(300):
+    S0, K, r, sigma, T, _call = random_market()
+    j = (rng.uniform(0, 50) / T, rng.uniform(-1, 1), rng.uniform(0, 1))
+    call, put = (merton_price(S0, K, r, sigma, T, *j, side) for side in (True, False))
+    worst = max(worst, abs(call - put - (S0 - K * math.exp(-r * T))))
+report("Merton put-call parity over the whole allowed range", worst, 1e-7)
+
+worst = 0.0
 for _ in range(60):
     S0, K, r, sigma, T, call = random_market()
     f = lambda s=S0, v=sigma, t=T: bs_price(s, K, r, v, t, call)
