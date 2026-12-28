@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = ["/app/cpp"]
+
+[task]
+name = "quantsim/quantsim-cpp-port"
+version = "1.0.0"
+description = "Port a Python option pricing service to C++ and make it fast enough to serve large Greeks ladders."
+authors = [{ name = "Akshay Chitre" }]
+keywords = ["porting", "performance", "cpp", "python", "numerical"]
+
+[metadata]
+category = "porting"
+languages = ["python", "cpp"]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+cpus = 2
+memory_mb = 4096
